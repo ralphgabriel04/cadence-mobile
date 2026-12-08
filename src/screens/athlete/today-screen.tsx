@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { LinearProgress } from "@/components/ui/linear-progress";
 import { Pill } from "@/components/ui/pill";
+import { RefreshErrorBanner } from "@/components/ui/refresh-error-banner";
 import { SectionLabel } from "@/components/ui/section-label";
 import { Text } from "@/components/ui/text";
 import { useTodaySession, type OfflineInfo } from "@/hooks/use-today-session";
@@ -120,6 +121,9 @@ export function AthleteTodayScreen() {
         }
       >
         <Header data={state.data} offline={state.offline} />
+        {state.status === "ready" && state.refreshFailed ? (
+          <RefreshErrorBanner onRetry={refetch} />
+        ) : null}
         {selectedDow === null || selectedDow === isoDayOfWeek(state.data.date) ? (
           <TodayCard
             today={state.data.today}

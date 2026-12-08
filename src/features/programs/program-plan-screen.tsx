@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { LinearProgress } from "@/components/ui/linear-progress";
 import { Pill } from "@/components/ui/pill";
+import { RefreshErrorBanner } from "@/components/ui/refresh-error-banner";
 import { Text } from "@/components/ui/text";
 import { usePalette } from "@/theme/tokens";
 import { useProgramPlan } from "@/hooks/use-program-plan";
@@ -58,6 +59,7 @@ export function ProgramPlanScreen() {
     <PlanContent
       plan={state.plan.plan}
       refreshing={state.status === "refreshing"}
+      refreshFailed={state.status === "ready" && state.refreshFailed !== undefined}
       onRefresh={refetch}
     />
   );
@@ -116,10 +118,13 @@ function NoProgram() {
 function PlanContent({
   plan,
   refreshing,
+  refreshFailed,
   onRefresh,
 }: {
   plan: ProgramPlan;
   refreshing: boolean;
+  /** The last refresh failed: `plan` is what was on screen before it. */
+  refreshFailed: boolean;
   onRefresh: () => void;
 }) {
   const palette = usePalette();
@@ -144,7 +149,12 @@ function PlanContent({
       refreshControl={
         <RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={palette.accent} colors={[palette.accent]} />
       }
-      ListHeaderComponent={<PlanHeader plan={plan} />}
+      ListHeaderComponent={
+        <>
+          {refreshFailed ? <RefreshErrorBanner onRetry={onRefresh} className="mx-4 mt-4" /> : null}
+          <PlanHeader plan={plan} />
+        </>
+      }
       renderSectionHeader={({ section }) => <WeekHeader week={section.week} />}
       renderItem={({ item }) => <SessionRow session={item} />}
       renderSectionFooter={({ section }) =>

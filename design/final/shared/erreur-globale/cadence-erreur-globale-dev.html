@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cadence — Erreur (dev)</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+/* Jetons Cadence. --textMuted ajusté pour passer AA sur --surface et --surface2. */
+:root,[data-theme="signal"]{
+  --bg:#0C0C0F;--surface:#16161C;--surface2:#1E1E28;--border:#2A2A36;
+  --text:#EEEEF5;--textSub:#9898B0;--textMuted:#8888A6;
+  --accent:oklch(0.62 0.22 22);
+  --badgeBg:#252534;--badgeIcon:#B4B4C8;
+  --btnBg:oklch(0.58 0.22 22);--btnText:#FFFFFF; /* 4.8:1 avec le texte blanc */
+  --ghostBg:#252534;--ghostText:#EEEEF5;
+  --codeText:#C8C8D8;--codeErr:#FF8A8A;
+  --notch:#2A2A3A;--shadow:none;
+}
+[data-theme="pulse"]{
+  --bg:#F6F6F8;--surface:#FFFFFF;--surface2:#F0F0F4;--border:#E4E4EC;
+  --text:#111118;--textSub:#5E5E74;--textMuted:#66667C;
+  --accent:oklch(0.52 0.22 22);
+  --badgeBg:#EBEBF2;--badgeIcon:#4A4A60;
+  --btnBg:#111118;--btnText:#FFFFFF;
+  --ghostBg:#EBEBF2;--ghostText:#111118;
+  --codeText:#33334A;--codeErr:#B3261E;
+  --notch:#D8D8E0;--shadow:0 1px 4px rgba(0,0,0,0.06);
+}
+html,body{background:var(--bg)}
+body{font-family:'DM Sans',sans-serif;color:var(--text);min-height:100vh;display:flex;justify-content:center}
+.screen{width:100%;max-width:390px;min-height:100vh;background:var(--bg);display:flex;flex-direction:column}
+.status{display:flex;justify-content:space-between;align-items:center;padding:14px 20px 8px;height:44px;color:var(--textMuted)}
+.status .time{font-family:'DM Mono',monospace;font-size:13px;font-weight:500;letter-spacing:.02em;color:var(--text)}
+.status .notch{width:120px;height:16px;background:var(--notch);border-radius:8px}
+.status .icons{display:flex;gap:5px;align-items:center}
+.center{flex:1;display:flex;align-items:center;padding:24px 16px 60px}
+.card{width:100%;background:var(--surface);border-radius:18px;border:1px solid var(--border);overflow:hidden;display:flex;box-shadow:var(--shadow)}
+.stripe{width:4px;background:var(--accent);flex-shrink:0}
+.body{flex:1;min-width:0;padding:26px 20px 20px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.badge{width:64px;height:64px;border-radius:32px;background:var(--badgeBg);display:flex;align-items:center;justify-content:center;margin-bottom:16px;color:var(--badgeIcon)}
+h1{font-size:19px;font-weight:700;letter-spacing:-.02em;line-height:1.25;margin-bottom:8px}
+.msg{font-size:14px;line-height:1.5;color:var(--textSub);margin-bottom:22px;max-width:290px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:44px;border:none;border-radius:40px;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:600;letter-spacing:.01em;text-decoration:none}
+.btn.primary{background:var(--btnBg);color:var(--btnText)}
+.btn.ghost{background:var(--ghostBg);color:var(--ghostText);margin-top:10px}
+.btn:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+/* Variante dev */
+.devtag{font-family:'DM Mono',monospace;font-size:10px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--textMuted);border:1px solid var(--border);border-radius:20px;padding:2px 8px;margin-bottom:14px}
+details{width:100%;margin-top:18px;text-align:left;background:var(--surface2);border:1px solid var(--border);border-radius:12px}
+summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border-radius:12px;font-family:'DM Mono',monospace;font-size:12px;font-weight:500;color:var(--textSub)}
+summary::-webkit-details-marker{display:none}
+summary .chev{transition:none;color:var(--textMuted)}
+details[open] summary .chev{transform:rotate(180deg)}
+.trace{border-top:1px solid var(--border);padding:10px 12px 12px;font-family:'DM Mono',monospace;font-size:11px;line-height:1.55;color:var(--codeText)}
+.trace .err{color:var(--codeErr);font-weight:500;margin-bottom:8px;word-break:break-word}
+.trace pre{font-family:inherit;white-space:pre;overflow-x:auto;max-height:180px;overflow-y:auto;color:var(--codeText)}
+.trace .copy{margin-top:10px;font-family:'DM Mono',monospace;font-size:11px;font-weight:500;background:var(--ghostBg);color:var(--ghostText);border:none;border-radius:20px;padding:6px 12px;cursor:pointer}
+.trace .copy:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+</style>
+</head>
+<!-- Thème : data-theme="signal" ou "pulse" -->
+<body data-theme="signal">
+<main class="screen">
+  <div class="status" aria-hidden="true">
+    <span class="time">9:41</span><div class="notch"></div>
+    <div class="icons">
+      <svg width="16" height="12" viewBox="0 0 16 12" fill="currentColor"><rect x="0" y="6" width="3" height="6" rx="1"/><rect x="4" y="4" width="3" height="8" rx="1"/><rect x="8" y="2" width="3" height="10" rx="1"/><rect x="12" y="0" width="3" height="12" rx="1"/></svg>
+      <svg width="16" height="11" viewBox="0 0 20 11"><rect x="0.5" y="0.5" width="17" height="10" rx="3" stroke="currentColor" stroke-width="1" fill="none"/><rect x="2" y="2" width="12" height="7" rx="2" fill="currentColor"/><rect x="18" y="3.5" width="2" height="4" rx="1" fill="currentColor"/></svg>
+    </div>
+  </div>
+  <div class="center">
+    <section class="card" role="alert" aria-labelledby="err-title" aria-describedby="err-msg">
+      <div class="stripe" aria-hidden="true"></div>
+      <div class="body">
+        <div class="badge" aria-hidden="true">
+          <svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <circle cx="15" cy="15" r="11"/><circle cx="15" cy="15" r="4.5"/>
+            <path d="M7.2 7.2l4.6 4.6M22.8 7.2l-4.6 4.6M7.2 22.8l4.6-4.6M22.8 22.8l-4.6-4.6"/>
+          </svg>
+        </div>
+        <span class="devtag">Mode dev</span>
+        <h1 id="err-title">Oups, quelque chose s'est mal passé</h1>
+        <p class="msg" id="err-msg">Une erreur inattendue est survenue. Réessaie, et si ça recommence, redémarre l'app.</p>
+        <button type="button" class="btn primary" onclick="location.reload()"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M11.5 7a4.5 4.5 0 1 1-1.4-3.26" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M10.5 1.5v2.6H7.9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Réessayer</span></button>
+        <a class="btn ghost" href="/">Retour à l'accueil</a>
+        <details>
+          <summary>
+            <span>Détails techniques</span>
+            <svg class="chev" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 4.5l3 3 3-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </summary>
+          <div class="trace">
+            <p class="err">TypeError: Cannot read properties of undefined (reading 'splits')</p>
+            <pre tabindex="0" aria-label="Stack trace">TypeError: Cannot read properties of undefined (reading 'splits')
+    at SessionSummary (src/screens/athlete/SessionSummary.tsx:84:31)
+    at renderWithHooks (react-native/Libraries/Renderer/ReactFabric-dev.js:7412:18)
+    at mountIndeterminateComponent (ReactFabric-dev.js:10871:13)
+    at beginWork (ReactFabric-dev.js:12340:16)
+    at performUnitOfWork (ReactFabric-dev.js:16921:12)
+    at workLoopSync (ReactFabric-dev.js:16852:5)
+    at renderRootSync (ReactFabric-dev.js:16824:7)
+    at RootErrorBoundary (src/app/RootErrorBoundary.tsx:22:5)
+    at NavigationContainer (@react-navigation/native/src/NavigationContainer.tsx:107:20)
+    at App (src/app/App.tsx:41:9)</pre>
+            <button type="button" class="copy" onclick="navigator.clipboard&amp;&amp;navigator.clipboard.writeText(this.previousElementSibling.textContent)">Copier la trace</button>
+          </div>
+        </details>
+      </div>
+    </section>
+  </div>
+</main>
+</body>
+</html>
