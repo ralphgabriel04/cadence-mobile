@@ -7,7 +7,15 @@ import { localDateISO } from "@/utils/local-date";
 export type ProgramPlanViewState =
   | { status: "loading" }
   | { status: "refreshing"; plan: ProgramPlanState }
-  | { status: "ready"; plan: ProgramPlanState }
+  | {
+      status: "ready";
+      plan: ProgramPlanState;
+      /**
+       * Set when a refresh failed and `plan` is what was already on screen:
+       * the screen keeps it and shows a light error instead of a full one.
+       */
+      refreshFailed?: ProgramPlanFailure;
+    }
   | { status: "error"; failure: ProgramPlanFailure };
 
 /**
@@ -37,22 +45,34 @@ export function useProgramPlan(options?: { onDate?: string }): {
     };
   }, []);
 
+  // The plan last put on screen, so a failed refresh can keep it. A ref, not
+  // a read of `state`: load runs async and must see the latest value.
+  const shown = useRef<ProgramPlanState | null>(null);
+
   const load = useCallback(
     async (mode: "initial" | "refresh") => {
-      setState((current) =>
-        mode === "refresh" && (current.status === "ready" || current.status === "refreshing")
-          ? { status: "refreshing", plan: current.plan }
-          : { status: "loading" },
-      );
+      const previous = mode === "refresh" ? shown.current : null;
+      if (!previous) shown.current = null;
+      setState(previous ? { status: "refreshing", plan: previous } : { status: "loading" });
 
       const result = await fetchProgramPlan({ onDate: onDate ?? localDateISO() });
       if (!mounted.current) return;
 
-      setState(
-        result.ok
-          ? { status: "ready", plan: result.state }
-          : { status: "error", failure: result.failure },
-      );
+      if (result.ok) {
+        shown.current = result.state;
+        setState({ status: "ready", plan: result.state });
+        return;
+      }
+
+      // A failed refresh keeps what is on screen, with a light error -- except
+      // for an expired session, which must not keep showing data.
+      if (previous && result.failure.kind !== "unauthenticated") {
+        setState({ status: "ready", plan: previous, refreshFailed: result.failure });
+        return;
+      }
+
+      shown.current = null;
+      setState({ status: "error", failure: result.failure });
     },
     [onDate],
   );

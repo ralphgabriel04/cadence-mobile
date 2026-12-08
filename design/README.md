@@ -12,7 +12,7 @@ design/
 │   ├── shared/              # connexion, inscription, mot-de-passe-oublie, onboarding, profil
 │   ├── athlete/             # progression, session-live/*, settings
 │   └── coach/               # accueil, athletes/*, en direct/*, programmes/*, settings
-└── final/            # designs finaux (Claude Design) — athlete/accueil, athlete/programmes
+└── final/            # designs finaux (Claude Design) — athlete/accueil, athlete/programmes, shared/erreur-globale
 ```
 
 ## Ouvrir un wireframe
@@ -36,6 +36,8 @@ Chaque page rend l'écran en **Signal** (dark, défaut) et **Pulse** (light).
 | `shared/inscription` | `app/(auth)/register` → `screens/auth/register-screen` | implémenté |
 | `shared/mot-de-passe-oublie` | `app/(auth)/forgot-password`, `reset-password` | implémenté |
 | `shared/onboarding` | — | à faire |
+| `final/shared/erreur-globale` | `export ErrorBoundary` dans `app/_layout` | à faire |
+| `final/shared/erreur-globale` (variante route inconnue) | `app/+not-found` → `screens/shared/not-found-screen` | implémenté |
 | `final/athlete/accueil` | `app/(athlete)/index` → `screens/athlete/today-screen` | implémenté |
 | `final/athlete/programmes` | `app/(athlete)/plan` → `features/programs/program-plan-screen` | implémenté |
 | `athlete/progression` | `app/(athlete)/history` → `screens/athlete/history-screen` | placeholder (pas d'agrégats en base) |
