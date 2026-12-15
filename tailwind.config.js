@@ -6,8 +6,8 @@ module.exports = {
   presets: [require("nativewind/preset")],
   theme: {
     extend: {
-      // Values live in global.css (:root, Crépuscule palette); NativeWind
-      // resolves var() at runtime.
+      // Values live in global.css (:root light + @media dark, Crépuscule);
+      // NativeWind resolves var() at runtime against the current color scheme.
       colors: {
         bg: "var(--bg)",
         surface: "var(--surface)",

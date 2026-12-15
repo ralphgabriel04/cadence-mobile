@@ -4,10 +4,15 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import Constants from "expo-constants";
 
 import { SectionLabel } from "@/components/ui/section-label";
-import { SettingsGroup, SettingsRow } from "@/components/ui/settings-group";
+import { SettingsGroup, SettingsRow, type IconName } from "@/components/ui/settings-group";
 import { TopBar } from "@/components/ui/top-bar";
 import { DeleteAccountPanel } from "@/features/account-deletion/delete-account-panel";
 import { DELETION_FAILED } from "@/features/account-deletion/deletion-copy";
+import {
+  THEME_CHOICE_SUPPORTED,
+  useThemePreference,
+  type ThemePreference,
+} from "@/features/theme/theme-preference";
 import { useAuth } from "@/providers/auth-provider";
 
 /**
@@ -15,14 +20,21 @@ import { useAuth } from "@/providers/auth-provider";
  *
  * Reduced version of design/wireframe/athlete/settings: only rows backed by
  * something real are shown. A row that does nothing gets no chevron, so the
- * screen never promises an action it cannot perform. Crépuscule is the only
- * theme for now (src/theme/tokens.ts), so the Thème row just names it.
+ * screen never promises an action it cannot perform. The theme follows the
+ * phone unless one is picked here; web has no choice (src/features/theme).
  */
+const THEME_OPTIONS: { value: ThemePreference; label: string; icon: IconName }[] = [
+  { value: "system", label: "Selon le téléphone", icon: "phone-portrait-outline" },
+  { value: "light", label: "Clair", icon: "sunny-outline" },
+  { value: "dark", label: "Sombre", icon: "moon-outline" },
+];
+
 export function AthleteSettingsScreen() {
   const { user, signOut, deleteAccount } = useAuth();
   const [confirming, setConfirming] = useState(false);
   const [deleting, setDeleting] = useState(false);
   const [deleteError, setDeleteError] = useState<string | null>(null);
+  const [theme, setTheme] = useThemePreference();
 
   const confirmDeletion = async () => {
     setDeleting(true);
@@ -50,9 +62,28 @@ export function AthleteSettingsScreen() {
         </View>
 
         <View className="gap-2.5">
+          <SectionLabel>Thème</SectionLabel>
+          <SettingsGroup>
+            {THEME_CHOICE_SUPPORTED ? (
+              THEME_OPTIONS.map((option, i) => (
+                <SettingsRow
+                  key={option.value}
+                  icon={option.icon}
+                  label={option.label}
+                  selected={theme === option.value}
+                  onPress={() => setTheme(option.value)}
+                  last={i === THEME_OPTIONS.length - 1}
+                />
+              ))
+            ) : (
+              <SettingsRow icon="color-palette-outline" label="Thème" value="Selon le navigateur" last />
+            )}
+          </SettingsGroup>
+        </View>
+
+        <View className="gap-2.5">
           <SectionLabel>Préférences</SectionLabel>
           <SettingsGroup>
-            <SettingsRow icon="color-palette-outline" label="Thème" value="Crépuscule" />
             <SettingsRow icon="globe-outline" label="Langue" value="Français" last />
           </SettingsGroup>
         </View>

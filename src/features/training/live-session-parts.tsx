@@ -177,7 +177,7 @@ export function StepButton({
       accessibilityLabel={label}
       onPress={onPress}
       hitSlop={small ? 10 : 0}
-      className={`${small ? "h-7 w-7 border border-border bg-surface2" : primary ? "h-[52px] w-[52px] bg-accent" : "h-[52px] w-[52px] border border-border bg-surface"} items-center justify-center rounded-full active:opacity-70`}
+      className={`${small ? "h-7 w-7 border border-border bg-surface2" : primary ? "h-[52px] w-[52px] bg-btn-primary-bg" : "h-[52px] w-[52px] border border-border bg-surface"} items-center justify-center rounded-full active:opacity-70`}
     >
       <Ionicons
         name={symbol === "+" ? "add" : "remove"}

@@ -13,6 +13,7 @@ import {
 } from "@expo-google-fonts/dm-sans";
 import { DMMono_400Regular, DMMono_500Medium } from "@expo-google-fonts/dm-mono";
 
+import { useApplySavedTheme } from "@/features/theme/theme-preference";
 import { AuthProvider } from "@/providers/auth-provider";
 
 // Hold the splash until the design-system fonts are in memory: without this the
@@ -28,21 +29,24 @@ export default function RootLayout() {
     DMMono_400Regular,
     DMMono_500Medium,
   });
+  // The theme picked in Réglages, applied before the first frame.
+  const themeReady = useApplySavedTheme();
+  const fontsReady = fontsLoaded || Boolean(fontError);
 
   useEffect(() => {
-    if (fontsLoaded || fontError) {
+    if (fontsReady && themeReady) {
       void SplashScreen.hideAsync();
     }
-  }, [fontsLoaded, fontError]);
+  }, [fontsReady, themeReady]);
 
   // A font error is not fatal: the app falls back to the system font.
-  if (!fontsLoaded && !fontError) {
+  if (!fontsReady || !themeReady) {
     return null;
   }
 
   return (
     <AuthProvider>
-      <StatusBar style="light" />
+      <StatusBar style="auto" />
       <Stack screenOptions={{ headerShown: false }} />
     </AuthProvider>
   );

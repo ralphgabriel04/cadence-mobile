@@ -11,7 +11,7 @@ type PillProps = ViewProps & {
 
 const containerStyles: Record<Variant, string> = {
   default: "bg-pill-bg",
-  active: "bg-accent",
+  active: "bg-btn-primary-bg",
   accent: "bg-accent-dim",
   progress: "bg-progress-dim",
   warning: "bg-pill-bg",

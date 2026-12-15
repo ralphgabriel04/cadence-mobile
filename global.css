@@ -2,29 +2,55 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Design tokens: Crépuscule palette, the app's only theme (always dark, see
-   design/final/athlete/accueil and app.json userInterfaceStyle). Amber is for
-   action, lavender for progress. Hex only: React Native does not parse oklch().
+/* Design tokens: Crépuscule palette. Light is the default block, dark overrides
+   under prefers-color-scheme; the phone setting decides unless the athlete picks
+   a theme in Réglages (src/features/theme). Amber is for action, blue/lavender
+   for progress. Hex only: React Native does not parse oklch().
+   --accent is amber *as text or stroke*: brown in light mode, where #ffb547
+   would not reach 3:1 on white. Filled amber surfaces use --btn-primary-bg.
    The *-dim tints are the design's translucent colours flattened onto --surface.
    Mirrored in src/theme/tokens.ts: keep both files in sync. */
 :root {
-  --bg: #0c0e1c;
-  --surface: #151829;
-  --surface2: #1d2136;
-  --border: #2a3050;
-  --text: #eef0fb;
-  --text-sub: #a0a6c6;
-  --text-muted: #8c93b6;
-  --accent: #ffb547;
-  --accent-dim: #362e2d;
-  --progress: #9db0ff;
-  --progress-dim: #292f49;
-  --progress-text: #0d1230;
-  --pill-bg: #1d2136;
-  --pill-text: #a0a6c6;
+  --bg: #f5f6fc;
+  --surface: #ffffff;
+  --surface2: #eceef8;
+  --border: #dfe2f0;
+  --text: #12152a;
+  --text-sub: #545a7a;
+  --text-muted: #646a8c;
+  --accent: #8f5300;
+  --accent-dim: #fff2de;
+  --progress: #3f52c8;
+  --progress-dim: #eceefa;
+  --progress-text: #ffffff;
+  --pill-bg: #eceef8;
+  --pill-text: #545a7a;
   --btn-primary-bg: #ffb547;
   --btn-primary-text: #1c1205;
-  --success: #34d399;
-  --error: #ef4444;
-  --warning: #f59e0b;
+  /* Status colours darkened for white backgrounds (dark mode keeps the bright ones). */
+  --success: #047857;
+  --error: #c62828;
+  --warning: #9a5b00;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0c0e1c;
+    --surface: #151829;
+    --surface2: #1d2136;
+    --border: #2a3050;
+    --text: #eef0fb;
+    --text-sub: #a0a6c6;
+    --text-muted: #8c93b6;
+    --accent: #ffb547;
+    --accent-dim: #362e2d;
+    --progress: #9db0ff;
+    --progress-dim: #292f49;
+    --progress-text: #0d1230;
+    --pill-bg: #1d2136;
+    --pill-text: #a0a6c6;
+    --success: #34d399;
+    --error: #ef4444;
+    --warning: #f59e0b;
+  }
 }

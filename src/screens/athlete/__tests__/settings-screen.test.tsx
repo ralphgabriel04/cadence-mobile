@@ -28,6 +28,45 @@ describe("AthleteSettingsScreen", () => {
   });
 });
 
+describe("Thème", () => {
+  // eslint-disable-next-line @typescript-eslint/no-require-imports -- mocked modules from jest.setup.ts
+  const SecureStore = require("expo-secure-store");
+  // eslint-disable-next-line @typescript-eslint/no-require-imports -- mocked modules from jest.setup.ts
+  const { colorScheme } = require("nativewind");
+  const option = (name: string) => screen.getByRole("radio", { name });
+
+  beforeEach(() => jest.clearAllMocks());
+
+  it("follows the phone by default", async () => {
+    SecureStore.getItemAsync.mockResolvedValue(null);
+    render(<AthleteSettingsScreen />);
+
+    await waitFor(() => expect(option("Selon le téléphone")).toBeChecked());
+    expect(option("Clair")).not.toBeChecked();
+    expect(option("Sombre")).not.toBeChecked();
+  });
+
+  it("shows the saved choice", async () => {
+    SecureStore.getItemAsync.mockResolvedValue("dark");
+    render(<AthleteSettingsScreen />);
+
+    await waitFor(() => expect(option("Sombre")).toBeChecked());
+  });
+
+  it("applies and remembers a picked theme", async () => {
+    SecureStore.getItemAsync.mockResolvedValue(null);
+    SecureStore.setItemAsync.mockResolvedValue(undefined);
+    render(<AthleteSettingsScreen />);
+    await waitFor(() => expect(option("Selon le téléphone")).toBeChecked());
+
+    fireEvent.press(option("Clair"));
+
+    expect(colorScheme.set).toHaveBeenCalledWith("light");
+    expect(SecureStore.setItemAsync).toHaveBeenCalledWith("cadence.theme", "light");
+    expect(option("Clair")).toBeChecked();
+  });
+});
+
 describe("2.6 (b) · Supprimer mon compte", () => {
   beforeEach(() => mockDeleteAccount.mockResolvedValue({ error: null }));
 
