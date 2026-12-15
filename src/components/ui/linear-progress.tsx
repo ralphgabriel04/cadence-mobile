@@ -15,7 +15,7 @@ export function LinearProgress({ value, className = "", ...props }: LinearProgre
       className={`h-1.5 overflow-hidden rounded-pill bg-surface2 ${className}`}
       {...props}
     >
-      <View className="h-full rounded-pill bg-accent" style={{ width: `${width}%` }} />
+      <View className="h-full rounded-pill bg-progress" style={{ width: `${width}%` }} />
     </View>
   );
 }

@@ -55,7 +55,7 @@ export function SettingsRow({
       {value ? <Text variant="caption">{value}</Text> : null}
       {trailing ??
         (onPress ? (
-          <Ionicons name="chevron-forward" size={16} color={palette.textMuted} />
+          <Ionicons name="chevron-forward" size={16} color={palette.textSub} />
         ) : null)}
     </Pressable>
   );

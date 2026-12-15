@@ -56,7 +56,7 @@ export function ProfileRecovery({
       </Text>
 
       {reason === "error" && message ? (
-        <Text variant="caption" className="text-center text-text-muted">
+        <Text variant="caption" className="text-center text-text-sub">
           {message}
         </Text>
       ) : null}

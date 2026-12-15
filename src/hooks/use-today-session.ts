@@ -17,8 +17,20 @@ import { localDateISO } from "@/utils/local-date";
 export type TodaySessionState =
   | { status: "loading" }
   | { status: "refreshing"; data: TodayScreenData; offline?: OfflineInfo }
-  | { status: "ready"; data: TodayScreenData; offline?: OfflineInfo }
+  | {
+      status: "ready";
+      data: TodayScreenData;
+      offline?: OfflineInfo;
+      /**
+       * Set when a refresh failed and `data` is what was already on screen:
+       * the screen keeps it and shows a light error instead of a full one.
+       */
+      refreshFailed?: TodaySessionFailure;
+    }
   | { status: "error"; failure: TodaySessionFailure };
+
+/** What a refresh started from: the content on screen, kept if the refresh fails. */
+type Shown = { data: TodayScreenData; offline?: OfflineInfo };
 
 /**
  * Set when `data` is the last copy kept on the phone because the network
@@ -75,11 +87,17 @@ export function useTodaySession(options?: { onDate?: string; cache?: TodayCache 
     return () => clearInterval(id);
   }, [explicitDate]);
 
+  // The content last put on screen, so a failed refresh can keep it. A ref, not
+  // a read of `state`: load runs async and must see the latest value.
+  const shown = useRef<Shown | null>(null);
+
   const load = useCallback(
     async (mode: "initial" | "refresh") => {
-      setState((current) =>
-        mode === "refresh" && (current.status === "ready" || current.status === "refreshing")
-          ? { status: "refreshing", data: current.data }
+      const previous = mode === "refresh" ? shown.current : null;
+      if (!previous) shown.current = null;
+      setState(
+        previous
+          ? { status: "refreshing", data: previous.data, offline: previous.offline }
           : { status: "loading" },
       );
 
@@ -94,7 +112,16 @@ export function useTodaySession(options?: { onDate?: string; cache?: TodayCache 
       const store = cacheRef.current ?? safeCache();
       if (result.ok) {
         store?.save(athleteId, result.data);
+        shown.current = { data: result.data };
         setState({ status: "ready", data: result.data });
+        return;
+      }
+
+      // A failed refresh keeps what is on screen, with a light error. Not the
+      // offline copy: it is at best as recent as what is shown, often older.
+      // Not for an expired session either, which must not keep showing data.
+      if (previous && result.failure.kind !== "unauthenticated") {
+        setState({ status: "ready", ...previous, refreshFailed: result.failure });
         return;
       }
 
@@ -104,10 +131,13 @@ export function useTodaySession(options?: { onDate?: string; cache?: TodayCache 
         const cached = await store.read(athleteId);
         if (!mounted.current) return;
         if (cached) {
-          setState({ status: "ready", data: cached.data, offline: { savedAt: cached.savedAt } });
+          const offline = { savedAt: cached.savedAt };
+          shown.current = { data: cached.data, offline };
+          setState({ status: "ready", data: cached.data, offline });
           return;
         }
       }
+      shown.current = null;
       setState({ status: "error", failure: result.failure });
     },
     [date, athleteId],

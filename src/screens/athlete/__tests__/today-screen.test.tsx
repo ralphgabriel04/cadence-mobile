@@ -156,6 +156,31 @@ describe("AthleteTodayScreen", () => {
     expect(refetch).toHaveBeenCalled();
   });
 
+  it("keeps the session on screen with a light error when a refresh fails", () => {
+    const refetch = jest.fn();
+    mockUseTodaySession.mockReturnValue({
+      state: {
+        status: "ready",
+        data: data({ state: "scheduled", session }),
+        refreshFailed: { kind: "network", message: "offline" },
+      },
+      refetch,
+    });
+    render(<AthleteTodayScreen />);
+
+    expect(screen.getByText("Actualisation impossible")).toBeTruthy();
+    expect(screen.getByText("Force — Haut du corps")).toBeTruthy();
+    expect(screen.queryByText("Chargement impossible")).toBeNull();
+    fireEvent.press(screen.getByText("Réessayer"));
+    expect(refetch).toHaveBeenCalled();
+  });
+
+  it("shows no refresh error after a successful load", () => {
+    ready({ state: "scheduled", session });
+    render(<AthleteTodayScreen />);
+    expect(screen.queryByText("Actualisation impossible")).toBeNull();
+  });
+
   // ── Story 4.1 ──
   it("shows the last known session with « Hors ligne » when offline", () => {
     ready({ state: "scheduled", session }, {}, { savedAt: "2026-05-04T07:30:00" });

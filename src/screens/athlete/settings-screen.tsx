@@ -15,8 +15,8 @@ import { useAuth } from "@/providers/auth-provider";
  *
  * Reduced version of design/wireframe/athlete/settings: only rows backed by
  * something real are shown. A row that does nothing gets no chevron, so the
- * screen never promises an action it cannot perform. Theme switching is one
- * `colorScheme.set()` call away (nativewind) once a persisted preference exists.
+ * screen never promises an action it cannot perform. Crépuscule is the only
+ * theme for now (src/theme/tokens.ts), so the Thème row just names it.
  */
 export function AthleteSettingsScreen() {
   const { user, signOut, deleteAccount } = useAuth();
@@ -52,7 +52,7 @@ export function AthleteSettingsScreen() {
         <View className="gap-2.5">
           <SectionLabel>Préférences</SectionLabel>
           <SettingsGroup>
-            <SettingsRow icon="color-palette-outline" label="Thème" value="Système" />
+            <SettingsRow icon="color-palette-outline" label="Thème" value="Crépuscule" />
             <SettingsRow icon="globe-outline" label="Langue" value="Français" last />
           </SettingsGroup>
         </View>

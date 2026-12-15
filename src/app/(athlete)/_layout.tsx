@@ -51,7 +51,7 @@ export default function AthleteLayout() {
       screenOptions={{
         headerShown: false,
         tabBarActiveTintColor: palette.accent,
-        tabBarInactiveTintColor: palette.textMuted,
+        tabBarInactiveTintColor: palette.textSub,
         tabBarStyle: {
           backgroundColor: palette.surface,
           borderTopColor: palette.border,

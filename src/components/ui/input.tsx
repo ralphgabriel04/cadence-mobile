@@ -33,7 +33,7 @@ export function Input({
       <View className="relative w-full justify-center">
         <TextInput
           className={`h-[50px] w-full rounded-input border bg-surface px-3.5 font-sans-medium text-sm text-text ${accessory ? "pr-12" : ""} ${border} ${className}`}
-          placeholderTextColor={palette.textMuted}
+          placeholderTextColor={palette.textSub}
           onFocus={(e) => {
             setFocused(true);
             onFocus?.(e);

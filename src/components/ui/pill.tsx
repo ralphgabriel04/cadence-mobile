@@ -2,7 +2,7 @@ import { View, type ViewProps } from "react-native";
 
 import { Text } from "./text";
 
-type Variant = "default" | "active" | "accent" | "warning";
+type Variant = "default" | "active" | "accent" | "progress" | "warning";
 
 type PillProps = ViewProps & {
   label: string;
@@ -13,6 +13,7 @@ const containerStyles: Record<Variant, string> = {
   default: "bg-pill-bg",
   active: "bg-accent",
   accent: "bg-accent-dim",
+  progress: "bg-progress-dim",
   warning: "bg-pill-bg",
 };
 
@@ -20,6 +21,7 @@ const textStyles: Record<Variant, string> = {
   default: "text-pill-text",
   active: "text-btn-primary-text",
   accent: "text-accent",
+  progress: "text-progress",
   warning: "text-warning",
 };
 
