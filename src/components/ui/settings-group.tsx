@@ -28,6 +28,8 @@ type SettingsRowProps = {
   last?: boolean;
   /** Custom right-side content; replaces the chevron. */
   trailing?: ReactNode;
+  /** One option of a choice list: a check when selected, never a chevron. */
+  selected?: boolean;
 };
 
 export function SettingsRow({
@@ -38,12 +40,15 @@ export function SettingsRow({
   danger = false,
   last = false,
   trailing,
+  selected,
 }: SettingsRowProps) {
+  const isOption = selected !== undefined;
   const palette = usePalette();
 
   return (
     <Pressable
-      accessibilityRole={onPress ? "button" : undefined}
+      accessibilityRole={isOption ? "radio" : onPress ? "button" : undefined}
+      accessibilityState={isOption ? { checked: selected } : undefined}
       onPress={onPress}
       disabled={!onPress}
       className={`min-h-[52px] flex-row items-center gap-3 px-4 py-2 active:bg-surface2 ${last ? "" : "border-b border-border"}`}
@@ -53,10 +58,14 @@ export function SettingsRow({
         {label}
       </Text>
       {value ? <Text variant="caption">{value}</Text> : null}
-      {trailing ??
-        (onPress ? (
-          <Ionicons name="chevron-forward" size={16} color={palette.textSub} />
-        ) : null)}
+      {isOption
+        ? selected
+          ? <Ionicons name="checkmark" size={18} color={palette.accent} />
+          : null
+        : (trailing ??
+          (onPress ? (
+            <Ionicons name="chevron-forward" size={16} color={palette.textSub} />
+          ) : null))}
     </Pressable>
   );
 }
