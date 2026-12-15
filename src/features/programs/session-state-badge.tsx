@@ -16,8 +16,8 @@ const STATE_LABEL: Record<SessionOccurrenceState, string> = {
   upcoming: "À venir",
 };
 
-const STATE_VARIANT: Record<SessionOccurrenceState, "default" | "active" | "accent" | "warning"> = {
-  completed: "accent",
+const STATE_VARIANT: Record<SessionOccurrenceState, "default" | "active" | "progress" | "warning"> = {
+  completed: "progress",
   skipped: "default",
   missed: "warning",
   today: "active",

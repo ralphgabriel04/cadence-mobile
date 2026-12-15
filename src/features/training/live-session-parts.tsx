@@ -146,7 +146,7 @@ export function SetDots({
           return (
             <View
               key={i}
-              className={`h-2 rounded ${isDone || isCurrent ? "w-[26px] bg-accent" : "w-2.5 bg-border opacity-40"}`}
+              className={`h-2 rounded ${isDone ? "w-[26px] bg-progress" : isCurrent ? "w-[26px] bg-accent" : "w-2.5 bg-border opacity-40"}`}
             />
           );
         })}

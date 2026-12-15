@@ -238,7 +238,7 @@ function TodayCard({
         <Card className="gap-3">
           <View className="flex-row items-center justify-between">
             <SectionLabel>{label}</SectionLabel>
-            <Pill variant="accent" label={COPY.completed} />
+            <Pill variant="progress" label={COPY.completed} />
           </View>
           <SessionTitle session={today.session} />
           <View className="flex-row flex-wrap gap-2">
@@ -464,7 +464,7 @@ function WeekSection({
 // 2px accent ring, rest: dashed, future: thin ring). Missed, skipped and started
 // carry their own symbol so every state reads without colour (story 4.3).
 const DOT_FILL: Record<StripState, string> = {
-  completed: "bg-accent",
+  completed: "bg-progress",
   started: "bg-accent-dim",
   skipped: "bg-surface2",
   missed: "bg-surface2",
@@ -496,8 +496,9 @@ function DayDot({
   const ringed = day.isToday || selected;
 
   // Today keeps the accent ring of the design; a day touched in the strip gets a
-  // text-coloured ring so the two never look alike. On a filled (done) dot the
-  // accent ring would vanish, so today uses the text colour there too.
+  // text-coloured ring so the two never look alike. On a filled (done) dot an
+  // amber ring next to the lavender fill would read as a third state, so today
+  // uses the text colour there too.
   const width = ringed ? "border-2" : done ? "" : "border";
   const colour =
     day.isToday && !done
@@ -514,8 +515,8 @@ function DayDot({
   const icon = DOT_ICON[state];
   // text-sub, not the design's text-muted: muted reaches about 2.4:1 on the
   // background, under the 4.5:1 the story asks for (3:1 for the symbols).
-  const label = done ? "text-btn-primary-text" : day.isToday ? "text-accent" : "text-text-sub";
-  const iconColour = done ? palette.btnPrimaryText : state === "started" ? palette.accent : palette.textSub;
+  const label = done ? "text-progress-text" : day.isToday ? "text-accent" : "text-text-sub";
+  const iconColour = done ? palette.progressText : state === "started" ? palette.accent : palette.textSub;
 
   return (
     <Pressable

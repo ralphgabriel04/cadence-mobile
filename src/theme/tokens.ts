@@ -1,5 +1,3 @@
-import { useColorScheme } from "nativewind";
-
 /**
  * Hex mirror of the CSS variables in global.css, for the handful of props that
  * take a raw colour instead of a className: tab bar options, ActivityIndicator,
@@ -7,43 +5,33 @@ import { useColorScheme } from "nativewind";
  *
  * Duplicated on purpose: NativeWind has no API to read a resolved var() from
  * JS. Keep both files in sync when a token changes.
+ *
+ * Crépuscule is the only theme: the app is always dark (app.json
+ * userInterfaceStyle), so there is no light variant to pick from.
  */
 export const palette = {
-  light: {
-    bg: "#f6f6f8",
-    surface: "#ffffff",
-    surface2: "#f0f0f4",
-    border: "#e4e4ec",
-    text: "#111118",
-    textSub: "#707088",
-    textMuted: "#a0a0b4",
-    accent: "#d63a24",
-    accentDim: "#fbe4df",
-    btnPrimaryText: "#ffffff",
-    success: "#34d399",
-    error: "#ef4444",
-  },
-  dark: {
-    bg: "#0c0c0f",
-    surface: "#16161c",
-    surface2: "#1e1e28",
-    border: "#2a2a36",
-    text: "#eeeef5",
-    textSub: "#9090a8",
-    textMuted: "#50506a",
-    accent: "#f0533f",
-    accentDim: "#2b1512",
-    btnPrimaryText: "#0c0c0f",
-    success: "#34d399",
-    error: "#ef4444",
-  },
+  bg: "#0c0e1c",
+  surface: "#151829",
+  surface2: "#1d2136",
+  border: "#2a3050",
+  text: "#eef0fb",
+  textSub: "#a0a6c6",
+  textMuted: "#8c93b6",
+  accent: "#ffb547",
+  accentDim: "#362e2d",
+  progress: "#9db0ff",
+  progressDim: "#292f49",
+  progressText: "#0d1230",
+  btnPrimaryText: "#1c1205",
+  success: "#34d399",
+  error: "#ef4444",
 } as const;
 
-export type Palette = Record<keyof (typeof palette)["light"], string>;
+export type Palette = Record<keyof typeof palette, string>;
 
+/** Kept as a hook so a second theme can come back without touching callers. */
 export function usePalette(): Palette {
-  const { colorScheme } = useColorScheme();
-  return colorScheme === "dark" ? palette.dark : palette.light;
+  return palette;
 }
 
 /** Font family names as registered by useFonts() in app/_layout.tsx. */

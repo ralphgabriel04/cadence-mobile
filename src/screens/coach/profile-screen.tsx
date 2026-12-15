@@ -9,7 +9,7 @@ export function CoachProfileScreen() {
   const { profile, user, signOut } = useAuth();
 
   return (
-    <SafeAreaView className="flex-1 bg-gray-50 dark:bg-gray-900">
+    <SafeAreaView className="flex-1 bg-bg">
       <View className="flex-1 px-6 py-8">
         <Text variant="heading" className="mb-6">
           Profil
@@ -24,13 +24,13 @@ export function CoachProfileScreen() {
           <Text variant="caption">{user?.email}</Text>
           <View className={`mt-3 self-start rounded-full px-3 py-1 ${
             profile?.role === "coach"
-              ? "bg-blue-100 dark:bg-blue-900"
-              : "bg-green-100 dark:bg-green-900"
+              ? "bg-accent-dim"
+              : "bg-progress-dim"
           }`}>
             <Text className={`text-sm font-medium ${
               profile?.role === "coach"
-                ? "text-blue-700 dark:text-blue-300"
-                : "text-green-700 dark:text-green-300"
+                ? "text-accent"
+                : "text-progress"
             }`}>
               {profile?.role === "coach" ? "Coach" : "Athlète"}
             </Text>
