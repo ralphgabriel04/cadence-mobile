@@ -39,7 +39,7 @@ export function CoachNoticeScreen() {
         Ton compte est bien enregistré. On te préviendra dès que l&apos;espace coach ouvre.
       </Text>
 
-      <Text variant="caption" className="leading-5 text-text-muted">
+      <Text variant="caption" className="leading-5 text-text-sub">
         Tu voulais un compte athlète ? Le rôle se choisit à l&apos;inscription et ne peut pas être
         changé ensuite. Écris-nous et on s&apos;en occupe.
       </Text>
